@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudaFácil - Organização e Foco</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>EstudaFácil</h1>
+            <p>Sua plataforma inteligente de planejamento e foco nos estudos</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard e Seção do Timer -->
+        <div class="dashboard-grid">
+            <section class="card dashboard-card">
+                <h2>Progresso Geral</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-box pendentes">
+                        <span id="total-pendentes" class="stat-number">0</span>
+                        <span class="stat-label">Pendentes</span>
+                    </div>
+                    <div class="stat-box concluidas">
+                        <span id="total-concluidas" class="stat-number">0</span>
+                        <span class="stat-label">Concluídas</span>
+                    </div>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-container">
+                        <div id="progress-bar">0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timer de Atividade -->
+            <section class="card timer-card">
+                <h2>Foco na Atividade</h2>
+                <div class="timer-display" id="timer-display">25:00</div>
+                <div class="timer-task-info" id="timer-task-info">Nenhuma tarefa em foco</div>
+                <div class="timer-controls">
+                    <button id="btn-timer-toggle" class="btn-primary" disabled>Iniciar</button>
+                    <button id="btn-timer-reset" class="btn-secondary" disabled>Resetar</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Layout de Gerenciamento -->
+        <div class="grid-layout">
+            <!-- Coluna de Matérias -->
+            <section class="card">
+                <h2>Gerenciar Matérias</h2>
+                <form id="form-materia">
+                    <input type="hidden" id="materia-id">
+                    <div class="form-group">
+                        <label for="materia-nome">Nome da Disciplina</label>
+                        <input type="text" id="materia-nome" required placeholder="Ex: Algoritmos, Cálculo I">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-salvar-materia" class="btn-primary">Adicionar Matéria</button>
+                        <button type="button" id="btn-cancelar-materia" class="btn-secondary hidden">Cancelar</button>
+                    </div>
+                </form>
+
+                <!-- NOVO: Filtro de Matérias -->
+                <div class="search-group">
+                    <h3 class="section-subtitle">Minhas Matérias</h3>
+                    <input type="text" id="busca-materia" class="search-input" placeholder="🔍 Pesquisar matéria...">
+                </div>
+                <ul id="lista-materias" class="list-items"></ul>
+            </section>
+
+            <!-- Coluna de Tarefas -->
+            <section class="card">
+                <h2>Gerenciar Tarefas</h2>
+                <form id="form-tarefa">
+                    <input type="hidden" id="tarefa-id">
+                    <div class="form-group">
+                        <label for="tarefa-titulo">Título da Tarefa</label>
+                        <input type="text" id="tarefa-titulo" required placeholder="Ex: Ler capítulo 2, Praticar exercícios">
+                    </div>
+                    <div class="form-group">
+                        <label for="tarefa-materia">Matéria Relacionada</label>
+                        <select id="tarefa-materia" required>
+                            <option value="">Selecione uma matéria...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tarefa-observacao">Observações (Opcional)</label>
+                        <textarea id="tarefa-observacao" rows="3" placeholder="Detalhes, links importantes ou prazos..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-salvar-tarefa" class="btn-primary">Adicionar Tarefa</button>
+                        <button type="button" id="btn-cancelar-tarefa" class="btn-secondary hidden">Cancelar</button>
+                    </div>
+                </form>
+
+                <!-- NOVO: Filtro de Tarefas -->
+                <div class="search-group">
+                    <h3 class="section-subtitle">Lista de Tarefas</h3>
+                    <input type="text" id="busca-tarefa" class="search-input" placeholder="🔍 Pesquisar tarefa ou matéria...">
+                </div>
+                <ul id="lista-tarefas" class="list-items tasks-list"></ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>EstudaFácil — Extensão I: Pensamento Computacional</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
